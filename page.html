@@ -1,39 +1,50 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Home consultation booking</title>
-<meta name="claude:search" content="A booking app for one-to-one home improvement consultations. Homeowners choose a session, describe their space and book a time; the owner sees each booking with its brief and sets hours, prices and days off. Pink painted-wall look with an illustrated living room. Also: appointment scheduler, booking page.">
+<meta name="claude:search" content="A booking app for one-to-one home improvement consultations. Homeowners choose a session, describe their space and book a time; the owner sees each booking with its brief and sets hours, prices and days off. White, stone and deep green look with large room photographs and a classic serif. Also: appointment scheduler, booking page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#210a13);--ink:light-dark(#3a0f1e,#fbe6e3);--soft:light-dark(#76505c,#d3aab2);--wall:light-dark(#f4b9b2,#5a1b2f);--panel:light-dark(#fdeeec,#33111d);--line:light-dark(#b98f96,#8a5563);--act:light-dark(#2340cf,#b9c6ff);--on:light-dark(#fff,#16205c);--bad:light-dark(#b01325,#ffa9ad)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141a17);--ink:light-dark(#1d2b25,#f0ede5);--soft:light-dark(#5c655f,#b3bab4);--panel:light-dark(#f2efe9,#1f2823);--line:light-dark(#8b918c,#6d7871);--hair:light-dark(#d8d4cb,#38433c);--act:light-dark(#22392f,#e6dcc6);--on:light-dark(#fff,#17211c);--brass:light-dark(#7d6034,#d3b47f);--deep:#1d2b25;--bad:light-dark(#a01c22,#ffaca6);--serif:"Cormorant",Georgia,"Times New Roman",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0;text-wrap:pretty}h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em}h2{font-size:clamp(28px,3.6vw,38px);line-height:1.1;letter-spacing:-.015em}h3{font-size:20px;line-height:1.25}
-.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.stack>*+*{margin-top:16px}.soft{color:var(--soft)}
-button,.btn{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:46px;padding:11px 20px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.go{background:var(--act);color:var(--on);border-color:var(--act)}.plain{border-color:transparent;background:none;text-decoration:underline;padding-inline:6px}button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--act);outline-offset:2px}a{color:var(--act)}
-label,legend{font-weight:600;display:block;padding:0}label>span{font-weight:400;color:var(--soft)}fieldset{border:0;padding:0;margin:0}
-input,select,textarea{font-family:inherit;font-size:16px;line-height:1.4;width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);margin-top:6px}input[type=checkbox]{width:22px;min-height:22px;margin:0;accent-color:var(--act)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.err{color:var(--bad);font-weight:600}.trap{position:absolute;left:-9999px}
-.bar{background:var(--wall)}.bar .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}.bar{padding-inline:max(5vw,16px)}.brand{font-weight:700;font-size:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Jost","Century Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0;text-wrap:pretty}h1,h2,h3,.brand,.when,.offer b,.card b{font-family:var(--serif);font-weight:500;font-variant-numeric:lining-nums}
+h1{font-size:clamp(40px,4.6vw,60px);line-height:1.04;letter-spacing:-.015em}h2{font-size:clamp(33px,3.6vw,46px);line-height:1.1;letter-spacing:-.01em}h3{font-size:26px;line-height:1.2}h4{margin:0 0 8px;font-size:17px;font-weight:500}b,strong{font-weight:500}
+.band{padding:clamp(44px,7vw,104px) max(5vw,20px)}.in{max-width:1180px;margin:auto}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.stack>*+*{margin-top:18px}.soft{color:var(--soft)}
+button,.btn{font-family:inherit;font-size:16px;font-weight:400;line-height:1.25;min-height:46px;padding:11px 20px;border-radius:0;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,color .2s,border-color .2s}
+button:hover:not(:disabled),.btn:hover{border-color:var(--ink)}
+.go{background:var(--act);color:var(--on);border-color:var(--act);font-size:14px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;min-height:52px;padding:14px 28px}.go:hover:not(:disabled){background:light-dark(#37574a,#fff)}
+.plain{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding-inline:6px}.plain:hover:not(:disabled){border-color:transparent;text-decoration-thickness:2px}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+label,legend{font-weight:500;display:block;padding:0}label>span{font-weight:400;color:var(--soft)}fieldset{border:0;padding:0;margin:0}
+input,select,textarea{font-family:inherit;font-size:16px;font-weight:400;line-height:1.4;width:100%;min-height:50px;padding:11px 14px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);margin-top:6px}input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}input[type=checkbox]{width:22px;min-height:22px;margin:0;accent-color:var(--act)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}[aria-pressed=true]{background:var(--act);color:var(--on);border-color:var(--act)}
+.err{color:var(--bad);font-weight:500}.err:empty{display:none}.trap{position:absolute;left:-9999px}
+.bar{padding-inline:max(5vw,20px);border-bottom:1px solid var(--hair)}.bar .in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}.brand{font-size:27px;line-height:1.1;letter-spacing:.02em}
+.top{border:0}.top .in{padding:clamp(18px,2.6vw,34px) 0}.top .brand{font-size:clamp(25px,3vw,36px)}.top nav{display:flex;align-items:center;gap:clamp(18px,3vw,40px)}.top nav a:not(.btn){text-decoration:none;padding:12px 0}.top nav a:not(.btn):hover{text-decoration:underline}
+@media(max-width:760px){.top nav a:not(.btn){display:none}.top .go{padding-inline:18px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.demo{background:var(--ink);color:var(--bg);padding:10px max(5vw,16px);font-size:15px}.demo button{min-height:44px;padding:8px 14px;background:none;color:inherit;border-color:currentColor}.demo .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-.hero{background:var(--wall);padding:clamp(20px,4vw,48px) max(5vw,16px) 0}.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:end}.hero .stack{padding-bottom:clamp(28px,6vw,80px)}.hero p{font-size:19px;max-width:34em}.hero svg{display:block;width:100%}
-@media(max-width:640px){.hero .in{grid-template-columns:1fr;gap:0}.hero .stack{padding-bottom:16px}}
-.floor{height:26px;background:light-dark(#a85a43,#7a3c33)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:20px}.times button{white-space:nowrap;padding-inline:4px}.card{background:var(--panel);border-radius:8px;padding:20px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;border:2px solid transparent;font-weight:400;font-size:17px;line-height:1.45;width:100%}button.card:hover{border-color:var(--line)}.card[aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--act)}.card b{font-size:21px;display:block}.card .meta{font-weight:600;display:block;margin:2px 0 8px}
-.steps{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.steps li{border-top:5px solid var(--panel);padding-top:8px;font-weight:600;color:var(--soft);font-size:15px}.steps .on{border-color:var(--act);color:var(--ink)}
-.days{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px}.days button{flex:none;flex-direction:column;min-width:76px;padding:10px}.days small{font-weight:400;font-size:14px}.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-.form{max-width:760px}.sum{background:var(--panel);border-radius:8px;padding:18px 20px}dl{display:grid;grid-template-columns:minmax(80px,8em) 1fr;gap:6px 14px;margin:0}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
-.bk{border-top:2px solid var(--ink);padding:20px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:12px 28px}@media(max-width:680px){.bk{grid-template-columns:1fr}}.when{font-size:22px;font-weight:700;line-height:1.2}
-.hr{display:grid;grid-template-columns:minmax(120px,1fr) 1fr 1fr;gap:10px;align-items:center;padding:5px 0}.hr label{display:flex;gap:10px;align-items:center}.hr input{margin:0}
-.pick{border-top:1px solid var(--line);padding:14px 0}h4{margin:0 0 8px;font-size:17px}
-.ven{border-top:2px solid var(--ink);padding:18px 0}.ven .row{gap:8px}.chips button{font-weight:500}.check{display:flex;gap:10px;align-items:center;min-height:46px}.check input{flex:none}
+.demo{background:var(--deep);color:#fff;padding:10px max(5vw,20px);font-size:15px}.demo button{min-height:44px;padding:8px 14px;color:inherit;border-color:#ffffff80}.demo button:hover:not(:disabled){border-color:#fff}.demo .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+img{display:block;width:100%;object-fit:cover;background:var(--panel)}
+.hero{padding-inline:max(5vw,20px)}.hero .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end}.hero img{grid-area:1/4/2/13;height:clamp(440px,60vw,680px)}.hero .panel{grid-area:1/1/2/7;background:var(--bg);padding:clamp(28px,4vw,60px) clamp(24px,4vw,60px) 0 0;z-index:1}.hero p{font-size:18px;color:var(--soft);max-width:30em}.hero .stack>*+*{margin-top:24px}
+@media(max-width:760px){.hero{padding-inline:0}.hero .in{display:block}.hero img{height:min(76vw,420px)}.hero .panel{position:relative;margin:-44px 20px 0 0;padding:28px 20px 0}}
+.link{font-family:var(--serif);font-style:italic;font-weight:500;font-size:22px;padding:8px 0}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:clamp(24px,3.5vw,48px);border-top:1px solid var(--ink);gap:0 clamp(24px,4vw,56px)}.offer{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;border:0;border-bottom:1px solid var(--hair);padding:26px 0 28px;font-size:17px;line-height:1.6;width:100%}.offer b{font:500 32px/1.15 var(--serif)}.offer .meta{color:var(--brass);margin:4px 0 12px}.offer .more{margin-top:auto;padding-top:18px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.offer:hover .more{text-decoration-thickness:2px}
+.how{background:var(--panel)}.how .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,7vw,104px);align-items:center}.how img{height:clamp(420px,48vw,620px)}.how ol{list-style:none;margin:28px 0 0;padding:0}.how li{border-top:1px solid light-dark(#cfc9bd,#38433c);padding:20px 0;margin:0}.how li p{color:var(--soft);margin-top:4px}
+.book{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,88px);align-items:start}.book img{height:min(82vh,720px);position:sticky;top:24px}
+@media(max-width:760px){.how .in,.book{grid-template-columns:minmax(0,1fr)}.how img{height:86vw}.book>img{display:none}}
+.foot{background:var(--deep);color:#fff;padding-block:clamp(36px,5vw,64px)}.foot .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}.foot .row{gap:28px}.foot a{color:#fff;padding:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}.times button{white-space:nowrap;padding-inline:4px}.card{padding:18px 20px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%}.card b{font:500 24px/1.2 var(--serif)}.card .meta{margin-top:4px;font-size:16px}
+.steps{list-style:none;padding:0;margin:0 0 36px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.steps li{border-top:1px solid var(--hair);padding-top:12px;color:var(--soft);font-size:16px;margin:0;line-height:1.3}.steps .on{border-color:var(--ink);box-shadow:inset 0 1px var(--ink);color:var(--ink)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px}.days button{flex:none;flex-direction:column;min-width:78px;padding:10px}.days small{font-size:14px}.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.form{max-width:760px}.sum{background:var(--panel);padding:24px 26px}dl{display:grid;grid-template-columns:minmax(80px,8em) 1fr;gap:6px 14px;margin:0}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.bk{border-top:1px solid var(--ink);padding:28px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:12px 28px}@media(max-width:680px){.bk{grid-template-columns:1fr}}.when{font-size:28px;line-height:1.2}
+.hr{display:grid;grid-template-columns:minmax(120px,1fr) 1fr 1fr;gap:10px;align-items:center;padding:5px 0}.hr label{display:flex;gap:10px;align-items:center}.hr input{margin:0}@media(max-width:480px){.hr{grid-template-columns:1fr 1fr}.hr label{grid-column:1/-1}}
+.pick{border-top:1px solid var(--hair);padding:14px 0}
+.ven{border-top:1px solid var(--ink);padding:22px 0}.ven .row{gap:8px}.check{display:flex;gap:10px;align-items:center;min-height:46px}.check input{flex:none}
 ul{margin:0;padding-left:1.2em}li+li{margin-top:8px}
-.ses{background:var(--panel);border-radius:8px;padding:16px}
+.ses{background:var(--panel);padding:22px}
 </style></head><body>
 <div id="app"></div>
 <script type="module">
@@ -51,16 +62,8 @@ async function api(method,path,body){
   if(DEMO)return demoApi(method,path,body);
   let r,j={};try{r=await fetch(path,{method,headers:body?{"content-type":"application/json"}:{},body:body&&JSON.stringify(body)});j=await r.json()}catch{throw Error("Can't reach the server. Check your connection and try again.")}
   if(!r.ok){const e=Error(j.error||"Something went wrong.");e.status=r.status;throw e}return j}
-const ART=`<svg viewBox="0 0 640 430" role="img" aria-label="Illustration of a living room with a window, sofa, lamp and plant">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8fc3f2"/><stop offset="1" stop-color="#ffe3c4"/></linearGradient><clipPath id="w"><path d="M60 250V120a85 85 0 0 1 170 0v130z"/></clipPath></defs>
-<path d="M330 430 190 250H60l70 180z" fill="#fff" opacity=".2"/>
-<g clip-path="url(#w)"><path fill="url(#sky)" d="M50 20h200v240H50z"/><circle cx="185" cy="120" r="24" fill="#fff6dc"/><path d="M40 215q50-50 105-14t110-22v90H40z" fill="#5f8f74"/><path d="M40 240q70-32 205 0v30H40z" fill="#3c6b56"/></g>
-<path d="M60 250V120a85 85 0 0 1 170 0v130zM145 35v215M60 145h170" fill="none" stroke="#fff" stroke-width="10"/><path d="M46 248h198v14H46z" fill="#fff"/>
-<g><path d="M330 62h104v132H330z" fill="#fff"/><path d="M341 73h82v110h-82z" fill="#2340cf"/><circle cx="374" cy="112" r="24" fill="#f7c948"/><path d="M341 183q0-52 42-52t40 52z" fill="#f4b9b2"/><path d="M448 92h72v92h-72z" fill="#fff"/><path d="M457 101h54v74h-54z" fill="#fdeeec"/><path d="M484 163V126m0 16q-19-3-19-21 19 1 19 21m0-7q18-3 18-22-18 2-18 22" fill="#3c6b56" stroke="#3c6b56" stroke-width="3"/></g>
-<g><path d="M588 182v226" stroke="#3a0f1e" stroke-width="7"/><path d="M548 402h80v12h-80z" fill="#3a0f1e"/><path d="M558 116h60l20 74h-100z" fill="#f7c948"/><path d="M588 116h30l20 74h-50z" fill="#e0a92b"/></g>
-<ellipse cx="350" cy="418" rx="270" ry="16" fill="#2340cf"/>
-<g><path d="M218 392h16v26h-16zM498 392h16v26h-16z" fill="#3a0f1e"/><rect x="214" y="236" width="304" height="130" rx="26" fill="#7d1f3f"/><path d="M366 236h126q26 0 26 26v90H366z" fill="#6b1835"/><rect x="238" y="308" width="128" height="50" rx="12" fill="#a33156"/><rect x="368" y="308" width="126" height="50" rx="12" fill="#952a4e"/><rect x="186" y="286" width="56" height="110" rx="24" fill="#8f2749"/><rect x="490" y="286" width="56" height="110" rx="24" fill="#5b132c"/><path d="M210 356h312v40H210z" fill="#6b1835"/><rect x="252" y="256" width="62" height="62" rx="10" fill="#f7c948" transform="rotate(-10 283 287)"/><rect x="424" y="256" width="60" height="60" rx="10" fill="#f4b9b2" transform="rotate(9 454 286)"/></g>
-<g><path d="M96 356h68l-9 62h-50z" fill="#fff"/><path d="M134 356h30l-9 62h-21z" fill="#e8d3d6"/><path d="M130 358C126 310 92 300 74 300c2 32 26 50 56 58m0 0c-6-62 4-88 26-104 16 38 4 76-26 104m0 0c4-32 30-52 58-50-2 30-26 48-58 50" fill="#3c6b56"/></g></svg>`;
+// Files live in img/. The server sends them from this site; the preview carries them inside the page.
+const photo=(n,alt)=>`<img src="${DEMO?"data:image/jpeg;base64,"+PHOTOS[n]:`/img/${n}.jpg`}" alt="${alt}">`;
 const price=s=>s.minutes+" minutes"+(s.price?" · "+s.price:""),chips=(k,a)=>`<div class="chips">${a.map(x=>`<button type="button" data-chip="${k}" data-v="${esc(x)}" aria-pressed="${S[k].includes(x)}">${esc(x)}</button>`).join("")}</div>`;
 const opt=(a,v,first)=>`<option value="">${first}</option>`+a.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
 const fld=(id,l,a="",hint="")=>`<label for="${id}">${l}${hint?` <span>${hint}</span>`:""}<input id="${id}" data-f="${id}" value="${esc(S.form[id])}" ${a}></label>`;
@@ -89,10 +92,12 @@ ${oops()}<div class="row"><button data-act="back">Back</button><button class="go
 <fieldset><legend>How shall we talk?</legend><div class="chips">${[["video","Video call"],["phone","Phone call"]].map(([v,l])=>`<button type="button" data-meet="${v}" aria-pressed="${S.form.meet===v}">${l}</button>`).join("")}</div></fieldset>
 ${fld("phone","Phone number",'type="tel" autocomplete="tel"',S.form.meet==="phone"?"":"(optional)")}<div class="trap" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div>
 <p class="soft">Your answers are only used to prepare for, run and follow up on your consultation. <a href="/privacy" target="_blank" rel="noopener"${DEMO?' data-go="privacy"':""}>How I handle your details</a></p>${oops()}<div class="row"><button type="button" data-act="back">Back</button><button class="go" ${busy?"disabled":""}>${busy?"Booking…":"Book this time"}</button></div></form>`;
-  return bar(`<a class="btn go" href="#book" data-act="jump">Book a time</a>`)+`<main><section class="hero"><div class="in"><div class="stack"><h1>${esc(cfg.headline)}</h1><p>${esc(cfg.intro)}</p><button class="go" data-act="jump">Book a time</button></div>${ART}</div></section><div class="floor"></div>
-<section class="band"><div class="in"><h2>Choose how much time you need</h2><div class="cards">${cfg.sessions.map(s=>`<button class="card" data-pick="${esc(s.id)}"><b>${esc(s.name)}</b><span class="meta">${esc(price(s))}</span>${esc(s.description)}</button>`).join("")}</div></div></section>
-<section class="band" id="book" style="padding-top:0"><div class="in"><ol class="steps">${steps.map((s,i)=>`<li class="${i<=S.step?"on":""}" ${i===S.step?'aria-current="step"':""}>${s}</li>`).join("")}</ol>${body}</div></section></main>
-<footer class="band" style="background:var(--wall);padding-block:24px"><div class="in row" style="justify-content:space-between"><span class="brand">${esc(cfg.name)}</span><span class="row"><a href="/privacy" data-go="privacy" style="color:inherit">Privacy</a><a href="/owner" data-go="owner" style="color:inherit">Owner sign in</a></span></div></footer>`}
+  return `<header class="bar top"><div class="in"><span class="brand">${esc(cfg.name)}</span><nav aria-label="Main"><a href="#sessions" data-to="sessions">Sessions</a><a href="#how" data-to="how">How it works</a><a class="btn go" href="#book" data-to="book">Book</a></nav></div></header>
+<main><section class="hero"><div class="in">${photo("hero","A bright living room with arched windows, wooden ceiling beams and a white fireplace")}<div class="panel stack"><h1>${esc(cfg.headline)}</h1><p>${esc(cfg.intro)}</p><div class="row" style="gap:12px 28px"><button class="go" data-to="book">Book a consultation</button><a class="link" href="#sessions" data-to="sessions">See the sessions</a></div></div></div></section>
+<section class="band" id="sessions"><div class="in"><h2>Choose how much time you need</h2><div class="offers">${cfg.sessions.map(s=>`<button class="offer" data-pick="${esc(s.id)}"><b>${esc(s.name)}</b><span class="meta">${esc(price(s))}</span><span>${esc(s.description)}</span><span class="more">Choose this session</span></button>`).join("")}</div></div></section>
+<section class="band how" id="how"><div class="in">${photo("process","A dining room with green velvet chairs, a round mirror and tall plants")}<div><h2>From first idea to finished room</h2><ol><li><h3>Tell me about your home</h3><p>Choose your rooms, share what isn't working and pick a time that suits you.</p></li><li><h3>We talk it through</h3><p>One-to-one, by video or phone. I read your answers first, so we can get straight to ideas.</p></li><li><h3>Shop with confidence</h3><p>I can recommend stores on your private page. Save what you like there and I'll tell you what I think.</p></li></ol></div></div></section>
+<section class="band" id="book"><div class="in book">${photo("book","A round mirror above a cane sideboard, with a leather chair and plants")}<div><ol class="steps">${steps.map((s,i)=>`<li class="${i<=S.step?"on":""}" ${i===S.step?'aria-current="step"':""}>${s}</li>`).join("")}</ol>${body}</div></div></section></main>
+<footer class="band foot"><div class="in"><span class="brand">${esc(cfg.name)}</span><span class="row"><a href="/privacy" data-go="privacy">Privacy</a><a href="/owner" data-go="owner">Owner sign in</a></span></div></footer>`}
 
 // Half-typed picks are kept on this device, so nothing is lost if the phone drops the tab while someone is shopping.
 // D.key is the open form: a vendor's id for a new pick, or "edit:" and the pick's id.
@@ -176,6 +181,7 @@ const toVen=()=>{const e=$("#venform h3");e?.scrollIntoView({block:"center"});e?
 app.addEventListener("input",e=>{const t=e.target;if(t.dataset.f)S.form[t.dataset.f]=t.value;else if(t.id.startsWith("n-"))S["n"+t.id.slice(2)]=t.value;else if(t.closest("#pickform")){D.items[D.key][t.id.slice(2)]=t.value;keep()}else if(t.dataset.tick){const x=S["v"+t.dataset.id][t.dataset.tick]||={note:""};x.on=t.checked;t.closest("label").nextElementSibling.hidden=!x.on}else if(t.dataset.reply)S["c"+t.dataset.reply]=t.value;else if(t.dataset.why)S["v"+t.dataset.id][t.dataset.why].note=t.value;else if(t.closest("#venform"))S.ven[t.id.slice(2)]=t.type==="checkbox"?t.checked:t.value;else if(t.closest("#settings"))S.edit=readSettings()});
 app.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
   if(d.go){e.preventDefault();return run(()=>go(d.go))}
+  if(d.to){e.preventDefault();return $("#"+d.to).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
   if(d.chip){const a=S[d.chip],i=a.indexOf(d.v);i<0?a.push(d.v):a.splice(i,1);b.setAttribute("aria-pressed",i<0);return}
   if(d.ses){S.session=d.ses;document.querySelectorAll("[data-ses]").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
   if(d.pick){S.session=d.pick;S.step=0;return draw(true)}
@@ -204,7 +210,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)retu
   if(d.rm){S.edit=readSettings();S.edit.sessions.splice(d.rm,1);return draw()}
   if(d.note)return run(async()=>{await api("POST","/api/owner/booking/"+d.note,{notes:$("#n-"+d.note).value});delete S["n"+d.note];await loadOwner();S.saved=d.note;draw()});
   if(d.st)return run(async()=>{await api("POST","/api/owner/booking/"+d.id,{status:d.st});S.sure=null;await loadOwner();draw()});
-  const act={jump(){e.preventDefault();$("#book").scrollIntoView()},back(){S.step--;err="";draw(true)},
+  const act={back(){S.step--;err="";draw(true)},
     times:()=>run(async()=>{if(!S.session)throw Error("Please choose a session first.");if(S.form.link&&!/^https:\/\/\S+$/.test(S.form.link.trim()))throw Error("Photo links need to start with https://");await loadSlots();S.step=1;draw(true)}),
     details(){S.step=2;err="";draw(true)},sure(){S.sure=1;draw()},keep(){S.sure=null;draw()},
     cancel:()=>run(async()=>{mine=await api("POST","/api/bookings/"+mine.token+"/cancel",{});S.sure=null;draw()}),

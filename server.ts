@@ -8,6 +8,7 @@ import { Database } from "bun:sqlite";
 import { mkdirSync } from "node:fs";
 import { createHmac, createHash, timingSafeEqual, randomBytes } from "node:crypto";
 import { handle, DEFAULTS } from "./core.js";
+import photos from "./photos.built.js";
 import page from "./page.built.html" with { type: "text" };
 
 const env = process.env, dir = env.DATA_DIR || env.RAILWAY_VOLUME_MOUNT_PATH || "./data";
@@ -72,7 +73,7 @@ const ics = (b: any, s: any) => {
 
 const headers = {
   "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "cache-control": "no-store",
-  "content-security-policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  "content-security-policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
 };
 const json = (status: number, body: any, extra = {}) => new Response(JSON.stringify(body), { status, headers: { ...headers, "content-type": "application/json", ...extra } });
 
@@ -85,6 +86,7 @@ const server = Bun.serve({
       const b = store.bookings().find(x => x.token === m[1]);
       return b ? new Response(ics(b, store.settings()), { headers: { ...headers, "content-type": "text/calendar; charset=utf-8", "content-disposition": "attachment; filename=consultation.ics" } }) : json(404, { error: "Not found." });
     }
+    if ((m = p.match(/^\/img\/(hero|process|book)\.jpg$/)) && req.method === "GET") return new Response(Buffer.from((photos as any)[m[1]], "base64"), { headers: { ...headers, "content-type": "image/jpeg", "cache-control": "public, max-age=86400" } });
     if (!p.startsWith("/api/")) return req.method === "GET" && /^\/($|owner$|privacy$|b\/[\w-]+$)/.test(p) ? new Response(page as any, { headers: { ...headers, "content-type": "text/html; charset=utf-8" } }) : new Response("Not found", { status: 404, headers });
     let body: any = {};
     if (req.method === "POST") {

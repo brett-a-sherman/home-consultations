@@ -2,8 +2,11 @@
 import { readFileSync as r, writeFileSync as w, mkdirSync } from "node:fs";
 const src = r("page.html", "utf8");
 w("page.built.html", src.replace("/*CORE*/", "").replace("/*BACKEND*/", "").replace("/*DEMO*/false/*END*/", "false"));
+// Photos are carried inside the built files, so dist/app.js stays a single file.
+const photos = JSON.stringify(Object.fromEntries(["hero", "process", "book"].map(n => [n, r(`img/${n}.jpg`, "base64")])));
+w("photos.built.js", `export default ${photos};\n`);
 const core = r("core.js", "utf8").replace(/^export /gm, "");
-const demo = `
+const demo = `const PHOTOS=${photos};
 const demoStore=(()=>{let s={...DEFAULTS},b=[],v=[];return{vendors:()=>v,saveVendors:x=>{v=x},settings:()=>s,saveSettings:x=>{s=x},bookings:()=>b.map(x=>({...x})),save:x=>{const i=b.findIndex(y=>y.id===x.id);i<0?b.push(x):b[i]=x},remove:id=>{b=b.filter(x=>x.id!==id)}}})();
 const demoCtx=()=>({store:demoStore,now:Date.now(),owner:true,id:()=>crypto.randomUUID()});
 async function demoApi(method,path,body){const u=new URL(path,"https://x.invalid"),r=handle(method,u.pathname,Object.fromEntries(u.searchParams),body,demoCtx());if(r.status!==200){const e=Error(r.body.error);e.status=r.status;throw e}return structuredClone(r.body)}

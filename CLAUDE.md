@@ -15,8 +15,9 @@ Read before changing behavior: `docs/PRODUCT.md` (who and why), `docs/VENDORS.md
 - `core.test.js`: tests for `core.js`, with in-memory storage.
 - `server.ts`: storage (SQLite), owner sign-in, rate limits, emails, calendar files.
 - `page.html`: the whole interface, homeowner and owner.
-- `build.js`: makes `page.built.html` and the preview.
-- Never edit `page.built.html`, `dist/` or `preview/` by hand. They are generated.
+- `img/`: the home page photos (`hero`, `process`, `book`), from Unsplash. To change one, replace the file under the same name and build.
+- `build.js`: makes `page.built.html`, `photos.built.js` and the preview.
+- Never edit `page.built.html`, `photos.built.js`, `dist/` or `preview/` by hand. They are generated.
 
 ## Rules
 - New API routes go in `core.js`. Anything only the owner may see sits under `/api/owner/`.

@@ -1,0 +1,1 @@
+{"name":"home-consultations","private":true,"scripts":{"build":"bun build.js && bun build server.ts --target=bun --outfile=dist/app.js","start":"bun dist/app.js"}}
